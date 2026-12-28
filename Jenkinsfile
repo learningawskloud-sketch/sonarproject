@@ -2,9 +2,8 @@ pipeline {
     agent any
 
     stages {
-        stage('Checkout and Validate') {
+        stage('Validate Source') {
             steps {
-                checkout scm
                 script {
                     if (!fileExists('sample.py')) {
                         error('sample.py was not found in the Jenkins workspace. Add it to the repository being checked out.')
